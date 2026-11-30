@@ -63,7 +63,10 @@ func TestPutGetMeta(t *testing.T) {
 		t.Fatalf("PUT expected 200, got %d", resp.StatusCode)
 	}
 
-	resp, _ = http.Get(ts.URL + "/api/meta")
+	resp, err = http.Get(ts.URL + "/api/meta")
+	if err != nil {
+		t.Fatal(err)
+	}
 	defer resp.Body.Close()
 	var m map[string]string
 	json.NewDecoder(resp.Body).Decode(&m)
